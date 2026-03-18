@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   }
 
   return {
-    title: `${article.title} | Power Efficient Homelab`,
+    title: `${article.title} | EH`,
     description: article.description,
     keywords: article.tags,
   };
@@ -38,78 +38,137 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="bg-slate-900 text-white py-6">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="text-slate-300 hover:text-white flex items-center gap-2">
-            ← Back to Home
-          </Link>
+    <div className="min-h-screen relative">
+      {/* Scanline effect */}
+      <div className="scanline" />
+
+      {/* Header */}
+      <header className="border-b border-[#2a2a2d] bg-[#0a0a0b]/80 backdrop-blur sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto px-6 py-6">
+          <div className="flex items-center justify-between">
+            <Link href="/" className="flex items-center gap-4 group">
+              <div className="w-10 h-10 border border-[#ff6b35] flex items-center justify-center group-hover:bg-[#ff6b35] transition-all">
+                <span className="text-[#ff6b35] group-hover:text-[#0a0a0b] font-bold text-lg transition-colors">←</span>
+              </div>
+              <span className="text-sm text-[#888888] group-hover:text-[#e8e8e8] transition-colors">
+                Back to Index
+              </span>
+            </Link>
+
+            <span className="text-xs text-[#555555] font-mono">
+              {article.slug}
+            </span>
+          </div>
         </div>
       </header>
 
-      <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <div className="p-8 sm:p-12 border-b border-slate-100">
-            <div className="flex flex-wrap gap-2 mb-4">
-              {article.tags.map((tag: string) => (
-                <span
-                  key={tag}
-                  className="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-              {article.title}
-            </h1>
-
-            <p className="text-xl text-slate-600 mb-4">{article.description}</p>
-
-            <div className="flex items-center text-slate-500">
-              <span>Published on </span>
-              <time className="ml-1">
-                {new Date(article.date).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </time>
-            </div>
+      {/* Article Header */}
+      <section className="border-b border-[#2a2a2d] py-16">
+        <div className="max-w-4xl mx-auto px-6">
+          <div className="flex items-center gap-3 mb-8">
+            <span className="w-2 h-2 bg-[#ff6b35] animate-pulse" />
+            <span className="text-xs text-[#ff6b35] uppercase tracking-widest">
+              Article
+            </span>
+            <span className="text-[#555555]">//</span>
+            <time className="text-xs text-[#555555] font-mono">
+              {article.date}
+            </time>
           </div>
 
-          <div 
-            className="p-8 sm:p-12 prose prose-slate max-w-none"
-            dangerouslySetInnerHTML={{ __html: article.content }}
-          />
+          <h1 className="text-4xl md:text-5xl font-bold text-[#e8e8e8] mb-6 leading-tight">
+            {article.title}
+          </h1>
 
-          <div className="p-8 sm:p-12 border-t border-slate-100 bg-slate-50">
-            <h3 className="text-lg font-semibold text-slate-900 mb-4">Enjoyed this article?</h3>
-            <p className="text-slate-600 mb-6">
-              Subscribe to get weekly homelab tips and Unraid guides delivered to your inbox.
-            </p>
-            
-            <form className="flex flex-col sm:flex-row gap-3">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:border-blue-500"
-              />
-              <button
-                type="submit"
-                className="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
-              >
-                Subscribe
-              </button>
-            </form>
+          <p className="text-xl text-[#888888] mb-8 max-w-2xl">
+            {article.description}
+          </p>
+
+          <div className="flex flex-wrap gap-2">
+            {article.tags.map((tag: string) => (
+              <span key={tag} className="tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Article Content */}
+      <article className="py-12">
+        <div className="max-w-4xl mx-auto px-6">
+          <div className="tech-card">
+            <div 
+              className="prose p-8 md:p-12"
+              dangerouslySetInnerHTML={{ __html: article.content }}
+            />
           </div>
         </div>
       </article>
 
-      <footer className="bg-slate-100 border-t border-slate-200 py-8">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-slate-600">© 2024 Power Efficient Homelab. All rights reserved.</p>
+      {/* Article Footer / CTA */}
+      <section className="border-t border-[#2a2a2d] py-16 bg-[#121214]">
+        <div className="max-w-4xl mx-auto px-6">
+          <div className="flex items-center gap-3 mb-8">
+            <span className="text-xs text-[#555555] uppercase tracking-widest">//</span>
+            <h3 className="text-lg font-bold text-[#e8e8e8]">Continue Reading</h3>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {/* Newsletter Box */}
+            <div className="tech-card p-6">
+              <h4 className="text-[#e8e8e8] font-bold mb-2">Enjoyed this article?</h4>
+              <p className="text-[#888888] text-sm mb-4">
+                Get weekly homelab tips delivered to your inbox.
+              </p>
+              <form className="flex gap-2">
+                <input
+                  type="email"
+                  placeholder="you@example.com"
+                  className="flex-1"
+                />
+                <button type="submit" className="tech-button py-2 px-4 text-xs">
+                  →
+                </button>
+              </form>
+            </div>
+
+            {/* Share Box */}
+            <div className="tech-card p-6">
+              <h4 className="text-[#e8e8e8] font-bold mb-2">Share this guide</h4>
+              <p className="text-[#888888] text-sm mb-4">
+                Help others discover efficient homelab setups.
+              </p>
+              <div className="flex gap-3">
+                {['Twitter', 'Reddit', 'Copy Link'].map((action) => (
+                  <button
+                    key={action}
+                    className="px-3 py-2 border border-[#2a2a2d] text-[#888888] text-xs uppercase tracking-widest hover:border-[#ff6b35] hover:text-[#ff6b35] transition-colors"
+                  >
+                    {action}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-[#2a2a2d] py-8">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="flex items-center gap-3">
+              <span className="text-xs text-[#555555]">© 2024</span>
+              <span className="text-xs text-[#888888]">Efficient Homelab</span>
+            </div>
+            <div className="flex items-center gap-6 text-xs text-[#555555]">
+              <Link href="/" className="hover:text-[#ff6b35]">Index</Link>
+              <Link href="#" className="hover:text-[#ff6b35]">Privacy</Link>
+              <Link href="#" className="hover:text-[#ff6b35]">Contact</Link>
+              <span className="font-mono text-[#ff6b35]">v1.0.0</span>
+            </div>
+          </div>
         </div>
       </footer>
     </div>

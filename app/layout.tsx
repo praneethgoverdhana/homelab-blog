@@ -1,13 +1,16 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'] });
-
 export const metadata: Metadata = {
-  title: 'Power Efficient Homelab - Unraid & Self-Hosting Guides',
-  description: 'Build a power-efficient homelab with Unraid. Guides on self-hosting, NAS setup, media servers, and home automation.',
-  keywords: ['homelab', 'unraid', 'self-hosting', 'nas', 'home server'],
+  title: 'Efficient Homelab | Unraid & Self-Hosting Guides',
+  description: 'Build a power-efficient homelab with Unraid. Server-grade performance without the server-grade power bill.',
+  keywords: ['homelab', 'unraid', 'self-hosting', 'nas', 'power efficient', 'mini pc'],
+  authors: [{ name: 'Efficient Homelab' }],
+  openGraph: {
+    title: 'Efficient Homelab',
+    description: 'Power-efficient homelab guides and tutorials',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({
@@ -17,7 +20,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </head>
+      <body className="antialiased">
         {children}
       </body>
     </html>
