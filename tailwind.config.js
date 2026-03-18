@@ -8,22 +8,20 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'bg-primary': '#0a0a0b',
-        'bg-secondary': '#121214',
-        'bg-tertiary': '#1a1a1d',
-        'text-primary': '#e8e8e8',
-        'text-secondary': '#888888',
-        'text-muted': '#555555',
-        'accent': '#ff6b35',
-        'accent-dim': '#ff6b3533',
-        'border': '#2a2a2d',
+        'bg-primary': '#fafafa',
+        'bg-secondary': '#ffffff',
+        'bg-tertiary': '#f5f5f5',
+        'text-primary': '#171717',
+        'text-secondary': '#525252',
+        'text-muted': '#737373',
+        'text-subtle': '#a3a3a3',
+        'accent': '#0a0a0a',
+        'border': '#e5e5e5',
+        'border-light': '#f0f0f0',
       },
       fontFamily: {
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
-        display: ['Space Grotesk', 'sans-serif'],
-      },
-      animation: {
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
     },
   },
